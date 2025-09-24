@@ -3,20 +3,28 @@
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\RoleController;
 
 Route::get('/', function () {
     return Inertia::render('welcome');
 })->name('home');
 
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::get('dashboard', function () {
-        return Inertia::render('dashboard');
-    })->name('dashboard');
-});
 
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::post('/permissions', [PermissionController::class, 'store'])->name('permissions.store');
-});
+Route::middleware(['auth:web', 'role:super-admin'])->group(function () {
+    Route::get('super-admin/', function () {
+        return Inertia::render('dashboards/super-admin');
+    })->name('super-admin.dashboard');
+    Route::get('super-admin/attendance', function () {
+        return Inertia::render('operations/attendance');
+    })->name('super-admin.attendance');
+    Route::resource('super-admin/roles', RoleController::class);
+    });
+    Route::get('super-admin/shifts', function () {
+        return Inertia::render('operations/shifts');
+    })->name('super-admin.shifts');
+    Route::get('super-admin/holidays', function () {
+        return Inertia::render('operations/holidays');
+    })->name('super-admin.holidays');
 
 require __DIR__.'/settings.php';
 require __DIR__.'/auth.php';
