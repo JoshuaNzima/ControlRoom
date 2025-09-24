@@ -76,8 +76,6 @@ const ShiftManagement = () => {
 
   return (
     <AdminLayout title="Shift Management">
-    <div className="p-6 bg-gray-100 min-h-screen rounded-lg shadow">
-      <h1 className="text-2xl font-bold mb-4">Shift Management</h1>
 
       {shifts.map((shift) => (
         <div key={shift.id} className="mb-6 bg-white rounded-lg shadow p-4">
@@ -214,7 +212,6 @@ const ShiftManagement = () => {
           </div>
         </div>
       )}
-    </div>
     </AdminLayout>
   );
 };

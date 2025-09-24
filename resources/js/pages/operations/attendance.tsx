@@ -55,7 +55,7 @@ export default function AttendanceDashboard() {
   return (
     <AdminLayout title="Attendance">
       {/* Top stats */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 mb-4">
         <StatCard label="Present Today" value={stats.present} color="green" />
         <StatCard label="Absent Today" value={stats.absent} color="red" />
         <StatCard label="On Leave" value={stats.leave} color="yellow" />
@@ -63,47 +63,69 @@ export default function AttendanceDashboard() {
       </div>
 
       {/* Filters */}
-      <div className="bg-white rounded-xl shadow p-4 mb-6 flex flex-col md:flex-row md:items-center gap-3">
-        <div className="flex-1 flex gap-3">
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by name..."
-            className="flex-1 border rounded-lg px-4 py-2"
-          />
-          <select className="border rounded-lg px-4 py-2" value={department} onChange={(e) => setDepartment(e.target.value)}>
+      <div className="bg-white rounded-xl shadow p-3 mb-4 flex flex-col gap-3">
+        <input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search by name..."
+          className="border rounded-lg px-4 py-2 w-full"
+        />
+        <div className="flex flex-col sm:flex-row gap-3">
+          <select className="border rounded-lg px-4 py-2 flex-1" value={department} onChange={(e) => setDepartment(e.target.value)}>
             <option>All</option>
             <option>Operations</option>
             <option>HR</option>
             <option>Training</option>
             <option>Finance</option>
           </select>
-          <select className="border rounded-lg px-4 py-2" value={status} onChange={(e) => setStatus(e.target.value)}>
+          <select className="border rounded-lg px-4 py-2 flex-1" value={status} onChange={(e) => setStatus(e.target.value)}>
             <option>All</option>
             <option>Present</option>
             <option>Absent</option>
             <option>On Leave</option>
           </select>
         </div>
-
-        <div className="flex items-center gap-3">
-          <input type="date" className="border rounded-lg px-3 py-2" value={dateRange.from} onChange={(e) => setDateRange(d => ({...d, from: e.target.value}))} />
-          <input type="date" className="border rounded-lg px-3 py-2" value={dateRange.to} onChange={(e) => setDateRange(d => ({...d, to: e.target.value}))} />
-          <button className="bg-indigo-600 text-white px-4 py-2 rounded-lg shadow" onClick={() => {/* apply filter */}}>Apply</button>
+        <div className="flex flex-col sm:flex-row gap-3">
+          <input type="date" className="border rounded-lg px-3 py-2 flex-1" value={dateRange.from} onChange={(e) => setDateRange(d => ({...d, from: e.target.value}))} />
+          <input type="date" className="border rounded-lg px-3 py-2 flex-1" value={dateRange.to} onChange={(e) => setDateRange(d => ({...d, to: e.target.value}))} />
+          <button className="bg-indigo-600 text-white px-4 py-2 rounded-lg shadow flex-1" onClick={() => {/* apply filter */}}>Apply</button>
         </div>
       </div>
 
-      {/* Desktop Table / Mobile Cards */}
-      <div className="bg-white rounded-xl shadow p-4">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="font-semibold">Attendance Records</h2>
+      {/* Mobile Cards (default), Table for md+ */}
+      <div className="bg-white rounded-xl shadow p-3">
+        <div className="flex items-center justify-between mb-3">
+          <h2 className="font-semibold text-base">Attendance Records</h2>
           <div className="flex items-center gap-2">
-            <button className="px-3 py-2 border rounded-lg text-sm">Export CSV</button>
-            <button className="px-3 py-2 border rounded-lg text-sm">Export PDF</button>
-            <button className="px-3 py-2 bg-green-600 text-white rounded-lg" onClick={() => { setSelectedUser(null); setShowRegisterModal(true); }}>
+            <button className="px-3 py-2 border rounded-lg text-xs">Export CSV</button>
+            <button className="px-3 py-2 border rounded-lg text-xs">Export PDF</button>
+            <button className="px-3 py-2 bg-green-600 text-white rounded-lg text-xs" onClick={() => { setSelectedUser(null); setShowRegisterModal(true); }}>
               Register Attendance
             </button>
           </div>
+        </div>
+
+        {/* Mobile-first: show cards, hide table on small screens */}
+        <div className="space-y-3 md:hidden">
+          {filtered.map(u => (
+            <div key={u.id} className="border rounded-lg p-3 flex flex-col gap-2">
+              <div className="flex justify-between items-center">
+                <div>
+                  <div className="font-semibold">{u.name}</div>
+                  <div className="text-xs text-gray-500">{u.department} • {u.role}</div>
+                </div>
+                <StatusBadge status={u.status} />
+              </div>
+              <div className="flex justify-between text-xs text-gray-600">
+                <span>In: {u.clock_in || '-'}</span>
+                <span>Out: {u.clock_out || '-'}</span>
+              </div>
+              <div className="flex gap-2 mt-2">
+                <button className="text-blue-600 text-xs" onClick={() => { setSelectedUser(u); setShowDetailModal(true); }}>View</button>
+                <button className="text-indigo-600 text-xs" onClick={() => { setSelectedUser(u); setShowRegisterModal(true); }}>Register</button>
+              </div>
+            </div>
+          ))}
         </div>
 
         {/* Table for md+ */}
@@ -137,27 +159,6 @@ export default function AttendanceDashboard() {
               ))}
             </tbody>
           </table>
-        </div>
-
-        {/* Mobile list */}
-        <div className="md:hidden space-y-3">
-          {filtered.map(u => (
-            <div key={u.id} className="border rounded-lg p-3 flex justify-between items-center">
-              <div>
-                <div className="font-semibold">{u.name}</div>
-                <div className="text-xs text-gray-500">{u.department} • {u.role}</div>
-                <div className="mt-2"><StatusBadge status={u.status} /></div>
-              </div>
-              <div className="flex flex-col items-end gap-2">
-                <div className="text-sm">{u.clock_in || '-'}</div>
-                <div className="text-sm">{u.clock_out || '-'}</div>
-                <div className="flex gap-2 mt-2">
-                  <button className="text-blue-600 text-sm" onClick={() => { setSelectedUser(u); setShowDetailModal(true); }}>View</button>
-                  <button className="text-indigo-600 text-sm" onClick={() => { setSelectedUser(u); setShowRegisterModal(true); }}>Register</button>
-                </div>
-              </div>
-            </div>
-          ))}
         </div>
       </div>
 
