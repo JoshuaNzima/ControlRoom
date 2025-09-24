@@ -17,10 +17,10 @@ export default function AdminLayout({ children, title }) {
           CoinSec
         </div>
         <nav className="flex-1 p-4 space-y-2">
-          <Link href="/admin/dashboard" className="block p-2 rounded hover:bg-gray-200">Dashboard</Link>
-          <Link href="/admin/attendance" className="block p-2 rounded hover:bg-gray-200">Attendance</Link>
+          <Link href="/super-admin/" className="block p-2 rounded hover:bg-gray-200">Dashboard</Link>
+          <Link href="/super-admin/attendance" className="block p-2 rounded hover:bg-gray-200">Attendance</Link>
           <Link href="/admin/staff" className="block p-2 rounded hover:bg-gray-200">Staff</Link>
-          <Link href="/admin/shifts" className="block p-2 rounded hover:bg-gray-200">Shifts</Link>
+          <Link href="/super-admin/shifts" className="block p-2 rounded hover:bg-gray-200">Shifts</Link>
           <Link href="/admin/users" className="block p-2 rounded hover:bg-gray-200">Users</Link>
           <Link href="/admin/logs" className="block p-2 rounded hover:bg-gray-200">System Logs</Link>
           <Link href="/admin/reports" className="block p-2 rounded hover:bg-gray-200">Reports</Link>
@@ -42,7 +42,7 @@ export default function AdminLayout({ children, title }) {
       {/* Main Content */}
       <div className="flex-1 flex flex-col">
         {/* Top Navbar */}
-        <header className="h-17 bg-white border-b px-6 flex items-center justify-between">
+        <header className="h-14 bg-white border-b px-6 flex items-center justify-between">
           <h1 className="text-lg font-bold">{title}</h1>
           <div className="flex items-center space-x-4">
             <button className="p-2 rounded hover:bg-gray-200">🔔</button>
