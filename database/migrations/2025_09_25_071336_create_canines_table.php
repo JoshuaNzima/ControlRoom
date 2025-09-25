@@ -11,12 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('shifts', function (Blueprint $table) {
+        Schema::create('canines', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->time('start_time');
-            $table->time('end_time');
-            $table->string('day_of_week'); // e.g., Monday, Tuesday
+            $table->string('name');
+            $table->string('breed')->nullable();
+            $table->integer('age')->nullable();
+            $table->string('color')->nullable();
+            $table->enum('status', ['active', 'sick', 'retired'])->default('active');
             $table->timestamps();
         });
     }
@@ -26,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('shifts');
+        Schema::dropIfExists('canines');
     }
 };

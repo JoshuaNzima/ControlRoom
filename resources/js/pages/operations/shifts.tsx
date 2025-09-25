@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import AdminLayout from "@/layouts/dashboard-layout";
+import AdminLayout from "@/layouts/dashboardLayouts/superadmin-layout";
 
 const ShiftManagement = () => {
   const [shifts, setShifts] = useState([

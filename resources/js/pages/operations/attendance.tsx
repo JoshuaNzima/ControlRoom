@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import AdminLayout from '@/layouts/dashboard-layout';
+import AdminLayout from '@/layouts/dashboardLayouts/superadmin-layout';
 import { usePage } from '@inertiajs/react';
 import dayjs from 'dayjs';
 

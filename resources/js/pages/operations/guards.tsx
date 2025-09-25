@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import DashboardLayout from "@/layouts/dashboard-layout";
+import DashboardLayout from "@/layouts/dashboardLayouts/superadmin-layout";
 import { Link } from "@inertiajs/react";
 
 const mockGuards = [

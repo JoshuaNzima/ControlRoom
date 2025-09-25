@@ -35,5 +35,38 @@ Route::middleware(['auth:web', 'role:super-admin'])->group(function () {
         return Inertia::render('super-admin/users');
     })->name('super-admin.users');
 
+Route::middleware(['auth:web', 'role:supervisor'])->group(function () {
+    Route::get('supervisor/', function () {
+        return Inertia::render('dashboards/supervisor');
+    })->name('supervisor.dashboard');
+    Route::get('supervisor/assignments', function () {
+        return Inertia::render('supervisor/assignments');
+    })->name('supervisor.assignments');
+    Route::get('supervisor/clients', function () {
+        return Inertia::render('supervisor/clients');
+    })->name('supervisor.clients');
+    Route::get('supervisor/canines', function () {
+        return Inertia::render('supervisor/canines');
+    })->name('supervisor.canines');
+    Route::get('supervisor/reports', function () {
+        return Inertia::render('supervisor/reports');
+    })->name('supervisor.reports');
+    Route::get('supervisor/incidents', function () {
+        return Inertia::render('supervisor/incidents');
+    })->name('supervisor.incidents');
+    Route::get('supervisor/notifications', function () {
+        return Inertia::render('supervisor/notifications');
+    })->name('supervisor.notifications');
+    Route::get('supervisor/shifts', function () {
+        return Inertia::render('supervisor/shifts');
+    })->name('shifts');
+    Route::get('supervisor/guards', function () {
+        return Inertia::render('supervisor/guards');
+    })->name('supervisor.guards');
+    Route::get('supervisor/attendance', function () {
+        return Inertia::render('supervisor/attendance');
+    })->name('supervisor.attendance');
+});
+
 require __DIR__.'/settings.php';
 require __DIR__.'/auth.php';

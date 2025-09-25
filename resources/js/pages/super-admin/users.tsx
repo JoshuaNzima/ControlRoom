@@ -1,5 +1,5 @@
 import React from "react";
-import DashboardLayout from "@/layouts/dashboard-layout";
+import DashboardLayout from "@/layouts/dashboardLayouts/superadmin-layout";
 import { Link, usePage } from "@inertiajs/react";
 
 export default function UserManagement() {

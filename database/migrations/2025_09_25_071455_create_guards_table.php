@@ -11,13 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('attendances', function (Blueprint $table) {
+        Schema::create('guards', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->timestamp('check_in')->nullable();
-            $table->timestamp('check_out')->nullable();
-            $table->string('status')->default('present'); // e.g., present, absent, late
-            $table->text('remarks')->nullable();
+            $table->string('badge_number')->unique();
+            $table->string('rank')->nullable();
+            $table->enum('status', ['active', 'on_leave', 'inactive'])->default('active');
             $table->timestamps();
         });
     }
@@ -27,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('attendances');
+        Schema::dropIfExists('guards');
     }
 };

@@ -49,4 +49,17 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function assignmentsAsGuard()
+    {
+        return $this->hasMany(Assignment::class, 'guard_id');
+    }
+    public function assignmentsAsSupervisor()
+    {
+        return $this->hasMany(Assignment::class, 'supervisor_id');
+    }
+    public function attendances()
+    {
+        return $this->hasMany(Attendance::class, 'guard_id');
+    }
 }

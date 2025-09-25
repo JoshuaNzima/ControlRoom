@@ -44,6 +44,12 @@ class RoleSeeder extends Seeder
             'admin-assistant',
             'secretary',
             'receptionist',
+
+            //Field Staff
+            'supervisor',
+            'guard',
+            'canine-handler',
+            'driver',
         ];
 
         foreach ($roles as $role) {
