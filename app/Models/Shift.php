@@ -26,6 +26,17 @@ class Shift extends Model
     {
         return $this->hasMany(Attendance::class);
     }
-
+    public function guard()
+    {
+        return $this->hasMany(Guard::class);
+    }
+    public function client()
+    {
+        $this->belongsTo(Client::class);
+    }
+    public function shift()
+    {
+        $this->belongsTo(Shift::class);
+    }
     
 }

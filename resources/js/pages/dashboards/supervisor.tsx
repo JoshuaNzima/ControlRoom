@@ -2,12 +2,12 @@ import React from "react";
 import { Head } from "@inertiajs/react";
 import DashboardLayout from "@/layouts/dashboardLayouts/supervisor-layout";
 
-const superAdminMenu = [
-  { name: "Dashboard", path: "/dashboard" },
-  { name: "Users", path: "/users" },
-  { name: "System Logs", path: "/logs" },
-  { name: "Settings", path: "/settings" },
-  { name: "Reports", path: "/reports" },
+const supervisorMenu = [
+  { name: "Dashboard", path: "/supervisor" },
+  { name: "Attendance", path: "/supervisor/attendance" },
+  { name: "Guards", path: "/supervisor/guards" },
+  { name: "Shifts", path: "/supervisor/shifts" },
+  { name: "Reports", path: "/supervisor/reports" },
 ];
 
 export default function SupervisorDashboard() {
@@ -21,9 +21,7 @@ export default function SupervisorDashboard() {
   return (
     <>
       <Head title="Supervisor Dashboard" />
-      <DashboardLayout menu={superAdminMenu}>
-      
-
+      <DashboardLayout menu={supervisorMenu} title="Supervisor Dashboard">
         {/* Stats Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {stats.map((stat, index) => (

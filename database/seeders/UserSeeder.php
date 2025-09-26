@@ -19,5 +19,12 @@ class UserSeeder extends Seeder
             'password' => bcrypt('password123'),
         ]);
         $superAdmin->assignRole = 'super-admin';   
+
+          $supervisor = User::firstOrCreate([
+            'name' => 'Supervisor',
+            'email' => 'super@test.com',
+            'password' => bcrypt('password123'),
+        ]);
+        $supervisor->assignRole = 'supervisor'; 
     }
 }

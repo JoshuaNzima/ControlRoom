@@ -22,4 +22,16 @@ class Client extends Model
     {
         return $this->hasMany(Assignment::class);
     }
+    public function attendances()
+    {
+        return $this->hasMany(Attendance::class);
+    }
+    public function guards()
+    {
+        return $this->hasManyThrough(Guard::class, Assignment::class, 'client_id', 'id', 'id', 'guard_id');
+    }
+    public function canines()
+    {
+        return $this->hasManyThrough(Canine::class, Assignment::class, 'client_id', 'id', 'id', 'canine_id');
+    }
 }

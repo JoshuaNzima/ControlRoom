@@ -38,17 +38,14 @@ class User extends Authenticatable
     ];
 
     /**
-     * Get the attributes that should be cast.
+     * The attributes that should be cast.
      *
      * @return array<string, string>
      */
-    protected function casts(): array
-    {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
-    }
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+        'password' => 'hashed',
+    ];
 
     public function assignmentsAsGuard()
     {
@@ -61,5 +58,19 @@ class User extends Authenticatable
     public function attendances()
     {
         return $this->hasMany(Attendance::class, 'guard_id');
+    }
+
+    public function clients()
+    {
+        return $this->hasMany(Client::class, 'supervisor_id');
+    }
+
+    public function shifts()
+    {
+        return $this->hasMany(Shift::class, 'supervisor_id');
+    }  
+    public function supervisedShifts()
+    {
+        return $this->hasMany(Shift::class, 'supervisor_id');
     }
 }
