@@ -1,5 +1,3 @@
-// ... existing code ...
-
 <?php
 
 namespace App\Models;
@@ -23,13 +21,13 @@ class Canine extends Model
         return $this->hasMany(Assignment::class);
     }
 
-    public function guard()
-    {
-        return $this->belongsToMany(Guard::class, 'guard_canine')->withTimestamps()->withPivot('assigned_by', 'assignment_date');
-    }
+    // public function guard()
+    // {
+    //     return $this->belongsToMany(Guard::class, 'guard_canine')->withTimestamps()->withPivot('assigned_by', 'assignment_date');
+    // }
 
-    public function clients()
-    {
-        return $this->belongsToMany(Client::class, 'client_canine')->withTimestamps()->withPivot('assigned_by', 'assignment_date');
-    }
+    // public function clients()
+    // {
+    //     return $this->belongsToMany(Client::class, 'client_canine')->withTimestamps()->withPivot('assigned_by', 'assignment_date');
+    // }
 }

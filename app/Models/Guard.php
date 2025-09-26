@@ -1,5 +1,3 @@
-// ... existing code ...
-
 <?php
 
 namespace App\Models;
@@ -45,4 +43,4 @@ class Guard extends Model
         return $this->hasMany(Shift::class);
     }
 }
-    public function user()
+    

@@ -1,26 +1,25 @@
-// ... existing code ...
-
 <?php
 
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 use App\Models\Guard;
 
 class GuardController extends Controller
 {
     public function index()
     {
-      return Guard::with('clients', 'shifts', 'canines')->get();
+      return guard::with('client', 'shift', 'canine')->get();
     }
 
     public function store(Request $request)
     {
         $request->validate([
-            'user_id' => 'required|exists:users,id',
-            'badge_number' => 'required|string|unique:guards,badge_number',
-            'rank' => 'nullable|string|max:255',
-            'status' => 'required|in:active,on_leave,inactive',
+            'name' => 'required|string|max:255',
+            'rank' => 'required|string|max:255',
+            'shift' => 'required|string|max:255',
+            'status' => 'required|string|max:255',
         ]);
 
         $guard = Guard::create($request->all());
@@ -30,22 +29,14 @@ class GuardController extends Controller
 
     public function assignToClient(Request $request, Guard $guard)
     {
-      $validated = $request->validate([
+      $clientId = $request->validate([
             'client_id' => 'required|exists:clients,id',
-            'assigned_by' => 'required|exists:users,id',
-            'assignment_date' => 'nullable|date',
-      ]);
+      ])['client_id'];
 
-      // Attach client via pivot with assignment info
-      $guard->clients()->attach($validated['client_id'], [
-          'assigned_by' => $validated['assigned_by'],
-          'assignment_date' => $validated['assignment_date'] ?? now(),
-      ]);
+      $guard->client_id = $clientId;
+      $guard->save();
 
-      return response()->json([
-          'message' => 'Guard assigned to client successfully',
-          'guard' => $guard->load('clients')
-      ], 200);
+        return response()->json(['message' => 'Guard assigned to client successfully', 
+        'guard' => $guard->load('client')], 200);
     }
 }
-      ], 200);
